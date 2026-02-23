@@ -98,14 +98,24 @@ python3 -m unittest -v
 ```
 
 
-## 윈도우 EXE 파일 받기 (바로 실행)
+## 윈도우 EXE 파일 받기 (자동 첨부)
 
-이 저장소에는 Windows 실행 파일을 자동으로 만드는 GitHub Actions가 포함되어 있습니다.
+이 저장소에는 Windows EXE를 빌드하고 **GitHub Release에 자동 첨부**하는 워크플로우가 포함되어 있습니다.
 
-1. GitHub 저장소의 **Actions** 탭으로 이동
-2. **Build Windows EXE** 워크플로우 실행 (`workflow_dispatch`)
-3. 완료 후 **Artifacts**에서 `EquipmentIncidentSystem-windows-exe` 다운로드
-4. 압축 해제 후 `EquipmentIncidentSystem.exe` 더블클릭 실행
+### A. 태그 푸시로 자동 릴리즈 + EXE 첨부
+
+1. `v1.0.0` 형식 태그를 푸시
+2. **Build Windows EXE** 워크플로우가 실행됨
+3. `EquipmentIncidentSystem.exe`가 Release 자산으로 자동 첨부됨
+
+### B. 수동 실행으로 릴리즈 + EXE 첨부
+
+1. GitHub 저장소의 **Actions** 탭 이동
+2. **Build Windows EXE** 수동 실행 (`workflow_dispatch`)
+3. `release_tag` 입력 (예: `v1.0.1`)
+4. 완료 후 해당 Release에서 `EquipmentIncidentSystem.exe` 바로 다운로드
+
+> `release_tag`를 비워서 실행하면 기존처럼 Artifact만 업로드됩니다.
 
 실행 시 자동으로 로컬 DB(`tickets.db`)를 초기화/사용하고,
 브라우저에서 `http://127.0.0.1:8080/tickets` 주소를 엽니다.
